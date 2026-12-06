@@ -2,7 +2,17 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  // Behind the content so text is not tinted, but above the root background.
+  z-index: -1;
+  display: none;
+  background: radial-gradient(
+    600px circle at var(--x, 50%) var(--y, 30%),
+    rgba(173, 216, 255, 0.2),
+    transparent 80%
+  );
   filter: blur(120px);
-  transition: background 0.05s ease;
+
+  &[data-active='true'] {
+    display: block;
+  }
 }

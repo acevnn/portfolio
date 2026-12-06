@@ -9,6 +9,10 @@
   --color-bg: #0E1629;
   --width: 100%;
   --max-width: 1280px;
+  --gutter: 1.5rem;
+  // Top offset of the desktop layout / sticky sidebar. Shrinks on short
+  // viewports so the whole sidebar fits without scrolling.
+  --sidebar-top: clamp(2rem, 13vh - 3rem, 6rem);
   --color-link: #d4ddee;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -17,7 +21,7 @@
 
 @supports (font-variation-settings: normal) {
   :root {
-    font-family: var(--font-family), sans-serif;
+    font-family: var(--font-family), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 }
 
@@ -26,29 +30,67 @@ html {
   background-color: var(--color-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
+// Safety net only: the real overflow sources are fixed at the component level.
+// `clip` (unlike `hidden`) does not create a scroll container, so
+// `position: sticky` keeps working.
+html,
+body {
+  overflow-x: clip;
+}
 
 body {
-  width: 100%;
-  height: 100%;
+  margin: 0;
   min-height: 100vh;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
+  min-height: 100dvh;
+  overflow-wrap: break-word;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
+// #root was a flex item of <body> before; flex items default to
+// `min-width: auto`, so the column could never shrink below its widest
+// unbreakable row. Plain block flow + max-width avoids that entirely.
 .app-wrapper {
   display: flex;
   flex-direction: column;
-  padding: 3rem 1.5rem;
   gap: 2rem;
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: 3rem var(--gutter);
 
   @include media-query('lg') {
     flex-direction: row;
-    padding-top: 6rem;
+    padding-top: var(--sidebar-top);
   }
+}
+
+// Zero specificity so component styles (e.g. the header's min-width) still win.
+:where(.app-wrapper > *) {
+  min-width: 0;
+}
+
+main {
+  @include media-query('lg') {
+    flex: 1 1 0;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 2rem;
+}
+
+:focus-visible {
+  outline: 2px solid #DBFF00;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .icon {
@@ -68,19 +110,13 @@ body {
   transform: translateY(0);
 }
 
-.reveal .experience__container {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: 0.4s ease 0.15s;
-}
-
-.reveal.is-visible .experience__container {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal * {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

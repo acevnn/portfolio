@@ -5,9 +5,6 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   color: #DBFF00;
-
-  opacity: 1;
-  transform: none;
 }
 
 .tag__item {
@@ -16,20 +13,19 @@
   background-color: #DBFF001A;
   padding: 0.5rem 1rem;
   border-radius: 1.2rem;
+  white-space: nowrap;
   @include font(500, 12, 18, 0);
 }
 
-/* ----------------------------- */
-/* TAG ANIMATION (SCOPED)        */
-/* ----------------------------- */
-
-.reveal .tag {
+/* Tag animation — `.reveal`/`.is-visible` are global classes set from JS,
+   so they need :global() or CSS Modules hashes them and nothing matches. */
+:global(.reveal) .tag {
   opacity: 0;
   transform: scale(0.96);
-  transition: 0.35s ease 0.3s;
+  transition: opacity 0.35s ease 0.3s, transform 0.35s ease 0.3s;
 }
 
-.reveal.is-visible .tag {
+:global(.reveal.is-visible) .tag {
   opacity: 1;
   transform: scale(1);
 }

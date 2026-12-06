@@ -35,7 +35,7 @@ export const EXPERIENCES = [
   {
     id: 2,
     time: "2019 Aug — 2019 Nov",
-    role: "Intern @ INSCALE ",
+    role: "Intern @ INSCALE",
     paragraph:
       "Microsoft-based company developing software using C# programming language within the .NET framework. Gained hands-on experience with the Model-View-Controller (MVC) design pattern, understanding how it organizes code into models (data), views (UI), and controllers (application logic).",
     tags: ["C#", ".NET", "MVC"],
@@ -51,11 +51,7 @@ export const EXPERIENCES = [
     time: "Mid 2021 — early 2025",
     role: "Frontend Developer @ Valtech",
     paragraph:
-      "                Build, style, and ship high-quality websites, design systems and\n" +
-      "                cross platform digital experiences for a diverse array of\n" +
-      "                clients using technologies such as JavaScript, TypeScript,\n" +
-      "                React, Next.js, SCSS, AEM(Adobe Experience Manager), Contentful,\n" +
-      "                and more. Participating in story planning, estimations and breakdowns of large features.",
+      "Build, style, and ship high-quality websites, design systems and cross-platform digital experiences for a diverse array of clients using technologies such as JavaScript, TypeScript, React, Next.js, SCSS, AEM (Adobe Experience Manager), Contentful, and more. Participating in story planning, estimations and breakdowns of large features.",
     tags: [
       "HTML5",
       "SCSS",
@@ -68,19 +64,18 @@ export const EXPERIENCES = [
   },
   {
     id: 5,
-    time: "2025 — Currently working here",
-    role: "Web Engineer @ Vestel Global",
+    time: "Sep 2025 — Apr 2026",
+    role: "Frontend Web Developer @ Vestel Global",
     paragraph: [
-      "Leading the frontend development and rebranding of a project using Next.js 15, React 19, TypeScript, and SCSS Modules. \n \n",
-      "Designed and implemented a multilingual system \n (English, Macedonian, Albanian) using next-intl with \n middleware-based locale detection and structured translations. \n\n ",
-      "Built and refactored modular UI components (Drawer, Sidebar, Tag, Accordion, EventCard, MenuBar, Footer) ensuring scalability, accessibility, and performance. \n\n",
-      "Defined and implemented the project’s high-level architecture for two major frontend applications, focusing on structure, scalability, and maintainability. \n\n",
-      "Assisting and mentoring junior developers, providing guidance on TypeScript typing, component composition, and best practices for Next.js app router architecture. \n\n",
-      "Optimized build configuration (next.config.ts, SCSS imports, image handling) for both local and production environments. \n\n",
-      "Collaborating closely with design and backend teams to achieve pixel-perfect UI alignment from Figma and smooth integration with API data. \n",
+      "Led the frontend development and rebranding of a public website using Next.js 15, React 19, TypeScript, and SCSS Modules.\n\n",
+      "Designed and implemented a multilingual system (English, Macedonian, Albanian) using next-intl with middleware-based locale detection and structured translations.\n\n",
+      "Built and refactored modular UI components (Drawer, Sidebar, Tag, Accordion, EventCard, MenuBar, Footer) ensuring scalability, accessibility, and performance.\n\n",
+      "Defined and implemented the project’s high-level architecture for two major frontend applications, focusing on structure, scalability, and maintainability.\n\n",
+      "Assisted and mentored junior developers, providing guidance on TypeScript typing, component composition, and best practices for Next.js App Router architecture.\n\n",
+      "Optimized build configuration (next.config.ts, SCSS imports, image handling) for both local and production environments.\n\n",
+      "Collaborated closely with design and backend teams to achieve pixel-perfect UI alignment from Figma and smooth integration with API data.",
     ],
     tags: [
-      "Web Engineer",
       "Front-End",
       "Next.js",
       "React 19",
@@ -91,6 +86,33 @@ export const EXPERIENCES = [
       "ESLint/Prettier",
     ],
   },
+  {
+    id: 6,
+    time: "Apr 2026 — Present",
+    role: "Frontend Web Developer @ 2Coders Studio",
+    paragraph: [
+      "Developing web applications and shared TypeScript SDKs for a video-streaming platform and a CMS-driven, multi-sport content platform, using Next.js, React and TypeScript.\n\n",
+      "Built core features for a video-streaming platform end to end, including content browsing and discovery, personalised content rails, search, account and user-preference features, and seamless navigation into content and playback.\n\n",
+      "Improved performance and reliability with server-rendered, SEO-friendly pages, request coalescing for concurrent API calls, event-driven cache refresh, and server loaders that share one request-scoped SDK instance.\n\n",
+      "Built and refactored global layout components (header, footer, top navigation scroll behaviour) using Next.js middleware, route groups and session-aware data fetching. This removed layout flashing and duplicate requests.\n\n",
+      "Developed a shared React component library for a multi-platform sports product: Figma-parity redesigns of match, media, podcast, ticketing and schedule modules, plus a public primitives package used by the web app and the CMS live preview.\n\n",
+      "Ensured accessibility across components: semantic landmarks, keyboard focus, single-target cards, descriptive screen-reader labels, and WCAG 4.5:1 contrast in light and dark themes.\n\n",
+      "Wrote unit and browser tests with Vitest and Playwright, worked with CI quality gates (Codacy, lint, type checks) and automated package releases, and documented architecture decisions in a shared decision log.\n\n",
+      "Reviewing teammates' pull requests and working closely with design, product, backend and QA through Jira, Figma and GitHub, using an AI-assisted workflow from ticket analysis to review.",
+    ],
+    tags: [
+      "Next.js",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "SCSS",
+      "Vitest",
+      "Playwright",
+      "Figma",
+      "Jira",
+      "GitHub",
+    ],
+  },
 ];
 
 export const REVIEWS = [
@@ -98,7 +120,7 @@ export const REVIEWS = [
     id: 1,
     name: "Dimitar Hristoskov",
     paragraph:
-      'Structured way of working - Pragmatic approach to resolve issues quickly - Clear and timely communication within the team - Always up for any challenge. "Be confident, you have brilliant ideas so you  could just take the risk and implement those ideas."',
+      'Structured way of working - Pragmatic approach to resolve issues quickly - Clear and timely communication within the team - Always up for any challenge. "Be confident, you have brilliant ideas so you could just take the risk and implement those ideas."',
   },
   {
     id: 2,
@@ -127,7 +149,7 @@ export const WEBSTORE = [
   },
   {
     id: 2,
-    backend: "Backend (PHP 8.2 + GraphQL + MySQL",
+    backend: "Backend (PHP 8.2 + GraphQL + MySQL)",
   },
   {
     id: 3,
@@ -152,7 +174,7 @@ export const POKEMON = [
   },
   {
     id: 2,
-    frontend: "Frontend (React + Vite + TypeScript)",
+    frontend: "Frontend (Next.js + TypeScript + SCSS Modules)",
   },
   {
     id: 3,

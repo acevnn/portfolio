@@ -3,6 +3,8 @@ import { IconProps } from "@/components/interfaces";
 function LinkedinIcon({ width, height, classname }: IconProps) {
   return (
     <svg
+      aria-hidden="true"
+      focusable="false"
       className={classname}
       width={width}
       height={height}

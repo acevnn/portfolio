@@ -7,7 +7,7 @@ import Layout from "./components/Routes/Layout";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Layout />, // Layout now handles the Preloader logic
+    element: <Layout />,
     children: [
       // Your other routes go here
       // { path: "/", element: <Home /> },

@@ -1,59 +1,26 @@
 import { Link } from "react-router-dom";
-import GithubIcon from "@/assets/Icons/GithubIcon";
-import LinkedinIcon from "@/assets/Icons/LinkedinIcon";
-import styles from "./Header.module.scss";
-import { sectionIds } from "@/constants";
 import { useMediaQuery } from "react-responsive";
-import profileImage from "@/assets/NA-Photo.png";
 import { motion } from "framer-motion";
 import { FileDown } from "lucide-react";
+
+import GithubIcon from "@/assets/Icons/GithubIcon";
+import LinkedinIcon from "@/assets/Icons/LinkedinIcon";
+import profileImage from "@/assets/NA-Photo.png";
+import { sectionIds } from "@/constants";
 import { useScrollSpy } from "@/hooks";
-// import { animate, createScope, createSpring } from "animejs";
-// import { useEffect, useRef } from "react";
+import styles from "./Header.module.scss";
+
+const summaryVariants = {
+  hidden: { x: -50, opacity: 0 },
+  visible: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.8, delay: 0.3 },
+  },
+};
 
 function Header() {
-  // const root = useRef<HTMLDivElement | null>(null);
-  // const scope = useRef<ReturnType<typeof createScope> | null>(null);
-  // const profilePictureRef = useRef<HTMLImageElement | null>(null);
-  //
-  // console.log(Object.keys(animate));
-  //
-  // useEffect(() => {
-  //   if (!root.current || !profilePictureRef.current) return;
-  //
-  //   scope.current = createScope({ root: root.current }).add((scope) => {
-  //     animate(profilePictureRef.current!, {
-  //       scale: [
-  //         { to: 1.25, ease: "inOut(3)", duration: 200 },
-  //         { to: 1, ease: createSpring({ stiffness: 300 }) },
-  //       ],
-  //       loop: true,
-  //       loopDelay: 250,
-  //     });
-  //   });
-  //
-  //   return () => scope.current?.revert();
-  // }, []);
-
-  const isMobile = useMediaQuery({ maxWidth: 991 });
-  const variants = {
-    desktop: {
-      x: -50,
-      opacity: 0,
-      transition: { duration: 0.8, delay: 0.3 },
-    },
-    mobile: {
-      x: -50,
-      opacity: 0,
-      transition: { duration: 0.8, delay: 0.3 },
-    },
-    animate: {
-      x: 0,
-      opacity: 1,
-      transition: { duration: 0.8, delay: 0.3 },
-    },
-  };
-
+  const isDesktop = useMediaQuery({ minWidth: 992 });
   const { activeSection, manuallySetActive } = useScrollSpy(sectionIds);
 
   return (
@@ -62,21 +29,23 @@ function Header() {
         <img
           className={styles["header__profile-picture"]}
           src={profileImage}
-          alt="Profice picture of Nikola-Nino Acev"
+          alt="Portrait of Nikola-Nino Acev"
+          width={626}
+          height={527}
+          fetchPriority="high"
         />
         <motion.div
-          variants={variants}
-          initial={isMobile ? "mobile" : "desktop"}
-          animate="animate"
-          transition={{ duration: 0.8, delay: 0.3 }}
+          variants={summaryVariants}
+          initial="hidden"
+          animate="visible"
           className={styles["header__summary"]}
         >
           <h1>
             <Link to="/">Nino Acev</Link>
           </h1>
-          <h2 className={styles["header__heading-intro"]}>
+          <p className={styles["header__heading-intro"]}>
             Frontend Web Engineer
-          </h2>
+          </p>
           <p className={styles["header__intro"]}>
             I build accessible, pixel-perfect and user-friendly digital
             experiences for the web.
@@ -88,18 +57,21 @@ function Header() {
             >
               Get in Touch
             </a>
-            <span className={styles["header__circle"]} />
-            <span>Available for Hire</span>
+            <span className={styles["header__availability"]}>
+              <span className={styles["header__circle"]} aria-hidden="true" />
+              Available for Hire
+            </span>
           </div>
         </motion.div>
-        {!isMobile && (
-          <nav>
+        {isDesktop && (
+          <nav aria-label="Sections">
             <ul className={styles["header__nav"]}>
               {sectionIds.map((id) => (
                 <li className={styles["header__list-item"]} key={id}>
                   <a
                     className={`${styles["header__link"]} ${activeSection === id ? styles["header__link--active"] : ""}`}
                     href={`#${id}`}
+                    aria-current={activeSection === id ? "true" : undefined}
                     onClick={() => manuallySetActive(id)}
                   >
                     {id}
@@ -116,6 +88,7 @@ function Header() {
               href="https://github.com/acevnn"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in a new tab)"
             >
               <GithubIcon width={24} height={24} classname="icon" />
             </a>
@@ -126,6 +99,7 @@ function Header() {
               href="https://www.linkedin.com/in/nino-acev/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn profile (opens in a new tab)"
             >
               <LinkedinIcon width={24} height={24} classname="icon" />
             </a>
@@ -137,7 +111,7 @@ function Header() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <FileDown />
+              <FileDown aria-hidden="true" />
               Download Resume
             </a>
           </li>

@@ -5,5 +5,5 @@ export interface IconProps {
 }
 
 export interface TagProps {
-  items: string[] | [];
+  items: string[];
 }
