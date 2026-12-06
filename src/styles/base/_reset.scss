@@ -5,13 +5,18 @@
   box-sizing: border-box;
 }
 
-ul, p, li, h1, h2, h3, h4, h5, h6, blockquote, pre {
+ul, ol, p, li, h1, h2, h3, h4, h5, h6, blockquote, figure, pre {
   margin: 0;
   padding: 0;
 }
 
 li {
   list-style: none;
+}
+
+img {
+  display: block;
+  height: auto;
 }
 
 a {

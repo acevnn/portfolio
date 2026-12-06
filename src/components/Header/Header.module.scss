@@ -4,24 +4,28 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
-  min-width: 50%;
+
+  @include media-query('lg') {
+    min-width: 50%;
+  }
 
   &__about-wrapper {
     position: relative;
+    width: 100%;
+
+    // Sticky (not fixed) so it stays in flow. Vertical spacing below scales
+    // with viewport height so the whole sidebar fits on laptop screens;
+    // internal scrolling is only a fallback for very short windows.
     @include media-query('lg') {
+      position: sticky;
+      top: var(--sidebar-top);
       width: 350px;
-      position: fixed;
-      top: 7rem;
-    }
-
-    @include media-query('md') {
-      flex-direction: row;
-    }
-
-    @include media-query('lg') {
-      flex-direction: column;
+      max-height: calc(100vh - var(--sidebar-top) - 1rem);
+      max-height: calc(100dvh - var(--sidebar-top) - 1rem);
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: none;
     }
   }
 
@@ -30,20 +34,25 @@
     max-width: 263px;
     height: auto;
     margin-bottom: 1.5rem;
+
+    // Full size on normal laptop/desktop heights; only shrinks on very
+    // short windows (below ~820px tall).
+    @include media-query('lg') {
+      max-width: min(263px, 32vh);
+    }
   }
 
   &__summary {
     display: flex;
     flex-direction: column;
-    align-content: center;
     justify-content: center;
 
     h1 {
       margin-bottom: 0.75rem;
 
       a {
+        color: #D4DDEE;
         @include font(700, 36, 40, -0.9);
-        color: #D4DDEE
       }
     }
   }
@@ -56,20 +65,34 @@
 
   &__intro {
     margin-bottom: 1.5rem;
-    color: #6B7B9A;
+    color: #8492AD;
     @include font(500, 16, 24, -0.45);
   }
 
   &__cta-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2.5rem;
     margin-bottom: 4rem;
+
+    @include media-query('lg') {
+      margin-bottom: clamp(1.5rem, 6vh, 4rem);
+    }
   }
 
   &__cta {
     padding: 0.5rem 1rem;
     background-color: #0048FF;
     border-radius: 0.5rem;
-    margin-right: 2.5rem;
-    @include font(500, 18, 34, 0);
+    white-space: nowrap;
+    @include font(500, 18, 24, 0);
+  }
+
+  &__availability {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
   }
 
   @keyframes glow-expand {
@@ -85,6 +108,7 @@
 
   &__circle {
     position: relative;
+    flex-shrink: 0;
     width: 0.75rem;
     height: 0.75rem;
     margin-right: 1rem;
@@ -104,15 +128,18 @@
       transform: translate(-50%, -50%);
       animation: glow-expand 1.5s infinite ease;
       opacity: 0.2;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
   }
 
   &__social {
-    position: relative;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
-    bottom: 0;
     margin-left: 0.25rem;
 
     li:last-child {
@@ -120,8 +147,7 @@
     }
 
     @include media-query('lg') {
-      bottom: 0;
-      margin-top: 4rem;
+      margin-top: clamp(1.5rem, 6vh, 4rem);
     }
 
     &-icon {
@@ -139,6 +165,7 @@
     display: flex;
     gap: 0.5rem;
     align-items: center;
+    white-space: nowrap;
   }
 
   &__nav {
@@ -164,7 +191,8 @@
     position: relative;
 
     &--active,
-    &:hover {
+    &:hover,
+    &:focus-visible {
       font-weight: 600;
       transform: translateX(32px);
 
@@ -190,12 +218,5 @@
     to {
       width: 2.5rem;
     }
-  }
-
-
-  &__list-wrapper {
-    display: flex;
-    gap: 1rem;
-    padding: 0;
   }
 }

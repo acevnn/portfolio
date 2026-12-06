@@ -4,19 +4,19 @@
   padding-top: 2rem;
   margin-bottom: 4rem;
 
+  &__skills {
+    margin: 0;
+  }
+
   &__container {
-    display: flex;
     padding-block: 0.25rem;
-    flex-wrap: wrap;
-    white-space: pre-line;
 
     &:first-of-type {
       padding-top: 0;
     }
-  }
 
-  &__skills {
-    p {
+    dd {
+      margin: 0;
       color: rgb(148, 163, 184);
       @include font(500, 14, 21, -0.5);
     }

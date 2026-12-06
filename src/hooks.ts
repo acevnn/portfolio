@@ -1,68 +1,66 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
+/**
+ * Tracks which section is currently being read.
+ *
+ * Observes the <section> elements themselves (not just their headings) and
+ * treats a thin band around the upper-middle of the viewport as the
+ * "reading line", so the active item stays correct while scrolling through
+ * long sections where no heading is on screen.
+ */
 export const useScrollSpy = (sectionIds: string[]) => {
-  const [activeSection, setActiveSection] = useState("");
-  const overrideRef = useRef<string | null>(null);
+  const [activeSection, setActiveSection] = useState(sectionIds[0] ?? "");
+  const lockRef = useRef(false);
+  const unlockTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    const visibilityMap = new Map<string, number>();
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (overrideRef.current) return;
-
-        entries.forEach((entry) => {
-          const id = entry.target.id;
-          visibilityMap.set(id, entry.intersectionRatio);
-        });
-
-        let maxRatio = 0;
-        let mostVisible = "";
-
-        for (const [id, ratio] of visibilityMap.entries()) {
-          if (ratio > maxRatio) {
-            maxRatio = ratio;
-            mostVisible = id;
-          }
-        }
-
-        if (mostVisible) {
-          setActiveSection(mostVisible);
-        }
+        if (lockRef.current) return;
+        const hit = entries.find((entry) => entry.isIntersecting);
+        if (hit) setActiveSection(hit.target.id);
       },
-      {
-        threshold: Array.from({ length: 101 }, (_, i) => i / 100),
-      },
+      { rootMargin: "-35% 0px -60% 0px" },
     );
 
-    const elements: HTMLElement[] = [];
+    elements.forEach((el) => observer.observe(el));
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        elements.push(el);
-        observer.observe(el);
+    // The last section is often too short to reach the reading line.
+    const onScroll = () => {
+      if (lockRef.current) return;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom && elements.length) {
+        setActiveSection(elements[elements.length - 1].id);
       }
-    });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      elements.forEach((el) => observer.unobserve(el));
       observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(unlockTimer.current);
     };
   }, [sectionIds]);
 
-  const manuallySetActive = (id: string) => {
-    overrideRef.current = id;
+  const manuallySetActive = useCallback((id: string) => {
+    lockRef.current = true;
     setActiveSection(id);
-
-    setTimeout(() => {
-      overrideRef.current = null;
-    }, 600);
-  };
+    window.clearTimeout(unlockTimer.current);
+    unlockTimer.current = window.setTimeout(() => {
+      lockRef.current = false;
+    }, 900);
+  }, []);
 
   return { activeSection, manuallySetActive };
 };
 
+/** Adds `is-visible` to `.reveal` elements once they scroll into view. */
 export function observeReveal(selector = ".reveal") {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -77,4 +75,6 @@ export function observeReveal(selector = ".reveal") {
   );
 
   document.querySelectorAll(selector).forEach((el) => observer.observe(el));
+
+  return () => observer.disconnect();
 }

@@ -3,6 +3,8 @@ import { IconProps } from "@/components/interfaces";
 function GithubIcon({ width, height, classname }: IconProps) {
   return (
     <svg
+      aria-hidden="true"
+      focusable="false"
       className={classname}
       height={height}
       viewBox="0 0 24 24"

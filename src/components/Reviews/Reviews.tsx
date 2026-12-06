@@ -3,25 +3,22 @@ import { REVIEWS } from "@/constants";
 
 export default function Reviews() {
   return (
-    <>
-      <h2 className={styles["heading-reviews"]} id="reviews" data-id="reviews">
+    <section id="reviews" aria-labelledby="reviews-heading">
+      <h2 className={styles["heading-reviews"]} id="reviews-heading">
         Performance Reviews
       </h2>
-      <section className={styles.reviews}>
-        <ul className={styles["reviews__wrapper"]}>
-          {REVIEWS.map((review) => {
-            return (
-              <li
-                key={review.id}
-                className={`${styles["reviews__list-item"]} reveal`}
-              >
-                <h3>{review.name}</h3>
+      <ul className={styles.reviews}>
+        {REVIEWS.map((review) => (
+          <li key={review.id} className={`${styles["reviews__item"]} reveal`}>
+            <figure>
+              <blockquote>
                 <p>{review.paragraph}</p>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    </>
+              </blockquote>
+              <figcaption>{review.name}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
